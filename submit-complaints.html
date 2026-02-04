@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - ApartmentFlow</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">ApartmentFlow</span>
+            </div>
+            
+            <div class="user-info">
+                <p class="user-name">John Doe</p>
+                <p class="user-role">Tenant • Unit A101</p>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="submit-complaint.html" class="active"><i class="fas fa-tools"></i> Submit Complaint</a></li>
+                <li><a href="my-complaints.html"><i class="fas fa-clipboard-list"></i> My Complaints</a></li>
+                <li><a href="notices.html"><i class="fas fa-bullhorn"></i> Notices</a></li>
+                <li><a href="relocation.html"><i class="fas fa-home"></i> Relocation Request</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="card-header">
+                <h1>Submit New Complaint</h1>
+                <a href="my-complaints.html" class="btn btn-secondary">View My Complaints</a>
+            </div>
+            
+            <div class="content-card">
+                <form id="complaintForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="plumbing">Plumbing (Water issues, leaks)</option>
+                                <option value="electrical">Electrical (Power, wiring)</option>
+                                <option value="internet">Internet & Connectivity</option>
+                                <option value="structural">Structural (Doors, windows, walls)</option>
+                                <option value="cleaning">Cleaning & Sanitation</option>
+                                <option value="security">Security Issues</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="priority">Priority *</label>
+                            <select id="priority" name="priority" required>
+                                <option value="medium">Medium (Normal)</option>
+                                <option value="high">High (Urgent)</option>
+                                <option value="low">Low (Minor issue)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Title *</label>
+                            <input type="text" id="title" name="title" placeholder="Brief description of the issue" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-width">
+                            <label for="description">Detailed Description *</label>
+                            <textarea id="description" name="description" rows="5" placeholder="Please provide detailed information about the issue..." required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location in Unit *</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Kitchen, Bathroom, Bedroom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferred-date">Preferred Date for Repair</label>
+                            <input type="date" id="preferred-date" name="preferred-date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-width">
+                            <label for="photo-upload">Upload Photos (Optional)</label>
+                            <input type="file" id="photo-upload" name="photo-upload" accept="image/*" multiple>
+                            <p style="font-size: 0.8rem; color: var(--light-grey); margin-top: 5px;">
+                                Upload photos of the issue (Max 5 images, 5MB each)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-width">
+                            <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; border-left: 4px solid var(--wine-red);">
+                                <p style="margin: 0; color: var(--dark-grey);">
+                                    <i class="fas fa-info-circle" style="color: var(--wine-red);"></i>
+                                    Your complaint will be assigned to a caretaker. You can track its status in "My Complaints" section.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Complaint
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="content-card">
+                <h3 style="margin-bottom: 15px;">Recent Similar Issues</h3>
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                    <div style="padding: 15px; border-bottom: 1px solid #e2e8f0;">
+                        <p style="font-weight: bold; margin-bottom: 5px;">Kitchen Sink Clogged</p>
+                        <p style="color: var(--medium-grey); font-size: 0.9rem; margin-bottom: 5px;">Submitted: 5 days ago • Status: <span class="status-badge status-resolved">Resolved</span></p>
+                        <p style="font-size: 0.9rem;">"Kitchen sink draining slowly, water accumulates"</p>
+                    </div>
+                    <div style="padding: 15px;">
+                        <p style="font-weight: bold; margin-bottom: 5px;">Bathroom Tap Leaking</p>
+                        <p style="color: var(--medium-grey); font-size: 0.9rem; margin-bottom: 5px;">Submitted: 2 weeks ago • Status: <span class="status-badge status-resolved">Resolved</span></p>
+                        <p style="font-size: 0.9rem;">"Continuous dripping from bathroom tap"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                category: document.getElementById('category').value,
+                priority: document.getElementById('priority').value,
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                location: document.getElementById('location').value,
+                preferredDate: document.getElementById('preferred-date').value
+            };
+            
+            console.log('Complaint submitted:', formData);
+            alert('Complaint submitted successfully! You will be redirected to My Complaints.');
+            window.location.href = 'my-complaints.html';
+        });
+        
+        // Set minimum date to today for preferred date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferred-date').min = today;
+    </script>
+</body>
+<script>
+    // Mobile sidebar toggle
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('active');
+    }
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.querySelector('.sidebar');
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        
+        if (window.innerWidth <= 1024) {
+            if (!sidebar.contains(event.target) && !mobileBtn.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        }
+    });
+    
+    // Animated counters for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const increment = target / 100;
+            let current = 0;
+            
+            const updateCounter = () => {
+                if (current < target) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            
+            updateCounter();
+        });
+    }
+    
+    // Initialize animations when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animated counter class to stat numbers
+        document.querySelectorAll('.stat-card h3').forEach(stat => {
+            const value = stat.textContent;
+            if (!isNaN(value)) {
+                stat.innerHTML = `<span class="counter" data-target="${value}">0</span>`;
+            }
+        });
+        
+        // Start counter animation
+        setTimeout(animateCounters, 500);
+        
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.content-card, .stat-card, .feature-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</button>
+</html>

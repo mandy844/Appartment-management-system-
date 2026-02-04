@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relocation Request - ApartmentFlow</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">ApartmentFlow</span>
+            </div>
+            
+            <div class="user-info">
+                <p class="user-name">John Doe</p>
+                <p class="user-role">Tenant • Unit A101</p>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="submit-complaint.html"><i class="fas fa-tools"></i> Submit Complaint</a></li>
+                <li><a href="my-complaints.html"><i class="fas fa-clipboard-list"></i> My Complaints</a></li>
+                <li><a href="notices.html"><i class="fas fa-bullhorn"></i> Notices</a></li>
+                <li><a href="relocation.html" class="active"><i class="fas fa-home"></i> Relocation Request</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="card-header">
+                <h1>Relocation / Vacate Notice</h1>
+                <button class="btn btn-primary" onclick="showRequestForm()">Submit New Request</button>
+            </div>
+            
+            <div class="content-card" id="requestForm" style="display: none;">
+                <h3 style="margin-bottom: 20px;">Submit Relocation Notice</h3>
+                <form id="relocationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="move-out-date">Move-out Date *</label>
+                            <input type="date" id="move-out-date" name="move-out-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notice-type">Notice Type *</label>
+                            <select id="notice-type" name="notice-type" required>
+                                <option value="">Select type</option>
+                                <option value="vacate">Vacate (Moving out)</option>
+                                <option value="transfer">Unit Transfer</option>
+                                <option value="renewal">Lease Renewal Decision</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-width">
+                            <label for="reason">Reason for Relocation (Optional)</label>
+                            <textarea id="reason" name="reason" rows="3" placeholder="Please mention the reason for relocation..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-unit">Request New Unit (If transferring)</label>
+                            <input type="text" id="new-unit" name="new-unit" placeholder="e.g., B202">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="forwarding-address">Forwarding Address</label>
+                            <input type="text" id="forwarding-address" name="forwarding-address" placeholder="New address for correspondence">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-width">
+                            <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; border-left: 4px solid var(--wine-red);">
+                                <p style="margin: 0; color: var(--dark-grey);">
+                                    <i class="fas fa-info-circle" style="color: var(--wine-red);"></i>
+                                    <strong>Important:</strong> Please submit notice at least 30 days before move-out date as per rental agreement. 
+                                    Security deposit will be processed after final inspection.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Notice
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="hideRequestForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="content-card">
+                <h3 style="margin-bottom: 20px;">My Relocation History</h3>
+                
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 20px;">
+                    <!-- Current Request -->
+                    <div style="padding: 20px; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <div>
+                                <h4 style="margin: 0 0 5px 0;">Vacate Notice - Unit A101</h4>
+                                <p style="color: var(--medium-grey); margin: 0; font-size: 0.9rem;">
+                                    Submitted: January 15, 2024 • Move-out: March 15, 2024
+                                </p>
+                            </div>
+                            <span class="status-badge status-pending">Pending Approval</span>
+                        </div>
+                        <p style="margin-bottom: 10px;">
+                            <strong>Reason:</strong> Moving to a different city for job relocation.
+                        </p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-secondary btn-sm" onclick="viewDetails(1)">View Details</button>
+                            <button class="btn btn-secondary btn-sm" onclick="cancelRequest(1)">Cancel Request</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Past Request 1 -->
+                    <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <div>
+                                <h4 style="margin: 0 0 5px 0;">Unit Transfer - From B102 to A101</h4>
+                                <p style="color: var(--medium-grey); margin: 0; font-size: 0.9rem;">
+                                    Submitted: June 10, 2023 • Processed: July 1, 2023
+                                </p>
+                            </div>
+                            <span class="status-badge status-approved">Approved</span>
+                        </div>
+                        <p style="margin-bottom: 10px;">
+                            <strong>Reason:</strong> Requested larger unit for family needs.
+                        </p>
+                        <button class="btn btn-secondary btn-sm" onclick="viewDetails(2)">View Details</button>
+                    </div>
+                    
+                    <!-- Past Request 2 -->
+                    <div style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <div>
+                                <h4 style="margin: 0 0 5px 0;">Lease Renewal - Unit B102</h4>
+                                <p style="color: var(--medium-grey); margin: 0; font-size: 0.9rem;">
+                                    Submitted: May 5, 2022 • Processed: May 20, 2022
+                                </p>
+                            </div>
+                            <span class="status-badge status-approved">Renewed</span>
+                        </div>
+                        <p style="margin-bottom: 10px;">
+                            <strong>Reason:</strong> Renewed lease for another year.
+                        </p>
+                        <button class="btn btn-secondary btn-sm" onclick="viewDetails(3)">View Details</button>
+                    </div>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                    <h4 style="margin: 0 0 10px 0;">
+                        <i class="fas fa-clipboard-check" style="color: var(--wine-red);"></i>
+                        Relocation Process Timeline
+                    </h4>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <div style="width: 20px; height: 20px; background: var(--wine-red); border-radius: 50%;"></div>
+                        <span>Submit notice (30 days before move-out)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <div style="width: 20px; height: 20px; background: #cbd5e0; border-radius: 50%;"></div>
+                        <span>Management approval (3-5 working days)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <div style="width: 20px; height: 20px; background: #cbd5e0; border-radius: 50%;"></div>
+                        <span>Final inspection (1 week before move-out)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 20px; height: 20px; background: #cbd5e0; border-radius: 50%;"></div>
+                        <span>Security deposit return (15 days after move-out)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRequestForm() {
+            document.getElementById('requestForm').style.display = 'block';
+            // Set minimum date to today + 30 days
+            const minDate = new Date();
+            minDate.setDate(minDate.getDate() + 30);
+            document.getElementById('move-out-date').min = minDate.toISOString().split('T')[0];
+        }
+        
+        function hideRequestForm() {
+            document.getElementById('requestForm').style.display = 'none';
+        }
+        
+        document.getElementById('relocationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                moveOutDate: document.getElementById('move-out-date').value,
+                noticeType: document.getElementById('notice-type').value,
+                reason: document.getElementById('reason').value,
+                newUnit: document.getElementById('new-unit').value,
+                forwardingAddress: document.getElementById('forwarding-address').value
+            };
+            
+            console.log('Relocation notice submitted:', formData);
+            alert('Relocation notice submitted successfully! Management will contact you shortly.');
+            hideRequestForm();
+        });
+        
+        function viewDetails(id) {
+            alert(`Viewing relocation request #${id} details.`);
+        }
+        
+        function cancelRequest(id) {
+            if (confirm('Are you sure you want to cancel this relocation request?')) {
+                alert(`Relocation request #${id} cancelled.`);
+            }
+        }
+    </script>
+</body>
+<script>
+    // Mobile sidebar toggle
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('active');
+    }
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.querySelector('.sidebar');
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        
+        if (window.innerWidth <= 1024) {
+            if (!sidebar.contains(event.target) && !mobileBtn.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        }
+    });
+    
+    // Animated counters for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const increment = target / 100;
+            let current = 0;
+            
+            const updateCounter = () => {
+                if (current < target) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            
+            updateCounter();
+        });
+    }
+    
+    // Initialize animations when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animated counter class to stat numbers
+        document.querySelectorAll('.stat-card h3').forEach(stat => {
+            const value = stat.textContent;
+            if (!isNaN(value)) {
+                stat.innerHTML = `<span class="counter" data-target="${value}">0</span>`;
+            }
+        });
+        
+        // Start counter animation
+        setTimeout(animateCounters, 500);
+        
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.content-card, .stat-card, .feature-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</button>
+</html>

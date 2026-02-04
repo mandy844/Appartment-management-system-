@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints - ApartmentFlow</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">ApartmentFlow</span>
+            </div>
+            
+            <div class="user-info">
+                <p class="user-name">John Doe</p>
+                <p class="user-role">Tenant • Unit A101</p>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="submit-complaint.html"><i class="fas fa-tools"></i> Submit Complaint</a></li>
+                <li><a href="my-complaints.html" class="active"><i class="fas fa-clipboard-list"></i> My Complaints</a></li>
+                <li><a href="notices.html"><i class="fas fa-bullhorn"></i> Notices</a></li>
+                <li><a href="relocation.html"><i class="fas fa-home"></i> Relocation Request</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="card-header">
+                <h1>My Complaints</h1>
+                <a href="submit-complaint.html" class="btn btn-primary">Submit New Complaint</a>
+            </div>
+            
+            <div class="content-card">
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button class="btn btn-secondary active">All (8)</button>
+                    <button class="btn btn-secondary">Pending (2)</button>
+                    <button class="btn btn-secondary">In Progress (1)</button>
+                    <button class="btn btn-secondary">Resolved (5)</button>
+                </div>
+                
+                <div class="stats-grid" style="margin-bottom: 30px;">
+                    <div class="stat-card">
+                        <h3>8</h3>
+                        <p>Total Complaints</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2.3</h3>
+                        <p>Avg. Resolution Days</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>93%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>1</h3>
+                        <p>Open This Week</p>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#0012</td>
+                            <td>Kitchen Sink Clogged</td>
+                            <td>Plumbing</td>
+                            <td>Feb 2, 2024</td>
+                            <td><span class="status-badge status-in-progress">In Progress</span></td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="viewComplaint(12)">View</button>
+                                <button class="btn btn-secondary btn-sm" onclick="addNote(12)">Add Note</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#0011</td>
+                            <td>AC Not Cooling</td>
+                            <td>Electrical</td>
+                            <td>Jan 28, 2024</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="viewComplaint(11)">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#0010</td>
+                            <td>Balcony Door Stuck</td>
+                            <td>Structural</td>
+                            <td>Jan 25, 2024</td>
+                            <td><span class="status-badge status-resolved">Resolved</span></td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="viewComplaint(10)">View</button>
+                                <button class="btn btn-secondary btn-sm" onclick="giveFeedback(10)">Feedback</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#0009</td>
+                            <td>Wi-Fi Slow in Bedroom</td>
+                            <td>Internet</td>
+                            <td>Jan 20, 2024</td>
+                            <td><span class="status-badge status-resolved">Resolved</span></td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="viewComplaint(9)">View</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#0008</td>
+                            <td>Bathroom Tap Leaking</td>
+                            <td>Plumbing</td>
+                            <td>Jan 15, 2024</td>
+                            <td><span class="status-badge status-resolved">Resolved</span></td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="viewComplaint(8)">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <p style="color: var(--medium-grey); font-size: 0.9rem;">Showing 5 of 8 complaints</p>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary btn-sm">Previous</button>
+                        <button class="btn btn-secondary btn-sm">1</button>
+                        <button class="btn btn-secondary btn-sm">2</button>
+                        <button class="btn btn-secondary btn-sm">Next</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3 style="margin-bottom: 15px;">Complaint Statistics</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                    <div style="text-align: center; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                        <div style="font-size: 2rem; color: var(--wine-red); margin-bottom: 5px;">3</div>
+                        <div style="font-size: 0.9rem; color: var(--medium-grey);">Plumbing</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                        <div style="font-size: 2rem; color: var(--wine-red); margin-bottom: 5px;">2</div>
+                        <div style="font-size: 0.9rem; color: var(--medium-grey);">Electrical</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                        <div style="font-size: 2rem; color: var(--wine-red); margin-bottom: 5px;">1</div>
+                        <div style="font-size: 0.9rem; color: var(--medium-grey);">Internet</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8fafc; border-radius: 8px;">
+                        <div style="font-size: 2rem; color: var(--wine-red); margin-bottom: 5px;">2</div>
+                        <div style="font-size: 0.9rem; color: var(--medium-grey);">Structural</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewComplaint(id) {
+            alert(`Viewing complaint #${id}. In a real app, this would show detailed view.`);
+            // window.location.href = `complaint-detail.html?id=${id}`;
+        }
+        
+        function addNote(id) {
+            const note = prompt(`Add a note for complaint #${id}:`);
+            if (note) {
+                alert(`Note added to complaint #${id}: "${note}"`);
+            }
+        }
+        
+        function giveFeedback(id) {
+            const rating = prompt(`Rate resolution for complaint #${id} (1-5 stars):`);
+            if (rating >= 1 && rating <= 5) {
+                alert(`Thank you for your ${rating}-star feedback for complaint #${id}!`);
+            }
+        }
+    </script>
+</body>
+<script>
+    // Mobile sidebar toggle
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('active');
+    }
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.querySelector('.sidebar');
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        
+        if (window.innerWidth <= 1024) {
+            if (!sidebar.contains(event.target) && !mobileBtn.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        }
+    });
+    
+    // Animated counters for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const increment = target / 100;
+            let current = 0;
+            
+            const updateCounter = () => {
+                if (current < target) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            
+            updateCounter();
+        });
+    }
+    
+    // Initialize animations when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animated counter class to stat numbers
+        document.querySelectorAll('.stat-card h3').forEach(stat => {
+            const value = stat.textContent;
+            if (!isNaN(value)) {
+                stat.innerHTML = `<span class="counter" data-target="${value}">0</span>`;
+            }
+        });
+        
+        // Start counter animation
+        setTimeout(animateCounters, 500);
+        
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.content-card, .stat-card, .feature-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</button>
+</html>

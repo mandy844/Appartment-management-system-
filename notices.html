@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - ApartmentFlow</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">ApartmentFlow</span>
+            </div>
+            
+            <div class="user-info">
+                <p class="user-name">John Doe</p>
+                <p class="user-role">Tenant • Unit A101</p>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="submit-complaint.html"><i class="fas fa-tools"></i> Submit Complaint</a></li>
+                <li><a href="my-complaints.html"><i class="fas fa-clipboard-list"></i> My Complaints</a></li>
+                <li><a href="notices.html" class="active"><i class="fas fa-bullhorn"></i> Notices</a></li>
+                <li><a href="relocation.html"><i class="fas fa-home"></i> Relocation Request</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="card-header">
+                <h1>Notices & Announcements</h1>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="filterNotices('all')">All</button>
+                    <button class="btn btn-secondary" onclick="filterNotices('emergency')">Emergency</button>
+                    <button class="btn btn-secondary" onclick="filterNotices('maintenance')">Maintenance</button>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">Recent Notices</h3>
+                    <div style="color: var(--wine-red); font-weight: bold;">
+                        <i class="fas fa-exclamation-circle"></i> 2 Unread Notices
+                    </div>
+                </div>
+                
+                <!-- Emergency Notice -->
+                <div style="border-left: 4px solid #dc2626; padding: 20px; background: #fef2f2; border-radius: 8px; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <h4 style="color: #dc2626; margin: 0;">
+                            <i class="fas fa-exclamation-triangle"></i> EMERGENCY: Water Supply Interruption
+                        </h4>
+                        <span class="status-badge" style="background: #fecaca; color: #991b1b;">Emergency</span>
+                    </div>
+                    <p style="margin-bottom: 10px;">
+                        <strong>Date:</strong> February 4, 2024 • <strong>Valid Until:</strong> February 5, 2024
+                    </p>
+                    <p>
+                        Due to urgent pipeline repair work, water supply will be temporarily interrupted on 
+                        <strong>February 5, 2024 from 9:00 AM to 5:00 PM</strong>. Please store water in advance. 
+                        We apologize for the inconvenience.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Posted by:</strong> Building Management • <strong>Priority:</strong> High
+                    </p>
+                </div>
+                
+                <!-- Regular Notices -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                    <!-- Notice 1 -->
+                    <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <h4 style="margin: 0;">Monthly Maintenance Meeting</h4>
+                            <span class="status-badge status-active">Active</span>
+                        </div>
+                        <p style="margin-bottom: 10px; color: var(--medium-grey);">
+                            <i class="far fa-calendar"></i> February 10, 2024 • <i class="far fa-clock"></i> 6:00 PM
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            All residents are invited to the monthly maintenance meeting to discuss building issues, 
+                            upcoming projects, and community concerns. Venue: Community Hall, Ground Floor.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.9rem; color: var(--light-grey);">
+                                <i class="fas fa-bullhorn"></i> Posted by: Caretaker Office
+                            </span>
+                            <button class="btn btn-secondary btn-sm" onclick="markAsRead(1)">Mark as Read</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Notice 2 -->
+                    <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <h4 style="margin: 0;">Building Fumigation Schedule</h4>
+                            <span class="status-badge status-active">Active</span>
+                        </div>
+                        <p style="margin-bottom: 10px; color: var(--medium-grey);">
+                            <i class="far fa-calendar"></i> February 15-16, 2024
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            Quarterly pest control fumigation will be conducted. Please ensure all windows are closed 
+                            and food items are properly stored. Avoid staying in the building during fumigation hours.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.9rem; color: var(--light-grey);">
+                                <i class="fas fa-bullhorn"></i> Posted by: Management
+                            </span>
+                            <button class="btn btn-secondary btn-sm" onclick="markAsRead(2)">Mark as Read</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Notice 3 -->
+                    <div style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <h4 style="margin: 0;">New Gym Equipment Installed</h4>
+                            <span class="status-badge status-active">Active</span>
+                        </div>
+                        <p style="margin-bottom: 10px; color: var(--medium-grey);">
+                            <i class="far fa-calendar"></i> January 28, 2024
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            New treadmill and weight machines have been installed in the building gym. 
+                            Please read the safety instructions before use. Gym hours: 6 AM - 10 PM.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.9rem; color: var(--light-grey);">
+                                <i class="fas fa-bullhorn"></i> Posted by: Facility Manager
+                            </span>
+                            <button class="btn btn-secondary btn-sm" onclick="markAsRead(3)">Mark as Read</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="loadMore()">
+                        <i class="fas fa-history"></i> Load Older Notices
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3 style="margin-bottom: 15px;">Important Notice Archive</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jan 20, 2024</td>
+                            <td>Elevator Maintenance</td>
+                            <td>Maintenance</td>
+                            <td><span class="status-badge status-expired">Expired</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 15, 2024</td>
+                            <td>Fire Drill Scheduled</td>
+                            <td>Security</td>
+                            <td><span class="status-badge status-expired">Expired</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 10, 2024</td>
+                            <td>Parking Rules Update</td>
+                            <td>General</td>
+                            <td><span class="status-badge status-expired">Expired</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 5, 2024</td>
+                            <td>New Year Celebration</td>
+                            <td>Event</td>
+                            <td><span class="status-badge status-expired">Expired</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterNotices(type) {
+            alert(`Filtering notices by: ${type}`);
+            // In real app, this would filter the notices
+        }
+        
+        function markAsRead(id) {
+            alert(`Notice ${id} marked as read.`);
+            // In real app, this would update the notice status
+        }
+        
+        function loadMore() {
+            alert('Loading older notices...');
+            // In real app, this would load more notices
+        }
+    </script>
+</body>
+<script>
+    // Mobile sidebar toggle
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('active');
+    }
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.querySelector('.sidebar');
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        
+        if (window.innerWidth <= 1024) {
+            if (!sidebar.contains(event.target) && !mobileBtn.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        }
+    });
+    
+    // Animated counters for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const increment = target / 100;
+            let current = 0;
+            
+            const updateCounter = () => {
+                if (current < target) {
+                    current += increment;
+                    counter.textContent = Math.ceil(current);
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            
+            updateCounter();
+        });
+    }
+    
+    // Initialize animations when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animated counter class to stat numbers
+        document.querySelectorAll('.stat-card h3').forEach(stat => {
+            const value = stat.textContent;
+            if (!isNaN(value)) {
+                stat.innerHTML = `<span class="counter" data-target="${value}">0</span>`;
+            }
+        });
+        
+        // Start counter animation
+        setTimeout(animateCounters, 500);
+        
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.content-card, .stat-card, .feature-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+<button class="mobile-menu-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+</button>
+</html>
